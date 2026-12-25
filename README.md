@@ -1,30 +1,58 @@
-# LeadGhar — never lose a lead
+# LeadGhar
 
-Lead pipeline dashboard: 5-stage kanban (new → contacted → quoted → won/lost),
-due follow-up reminders, notes and pipeline value in ৳. Built for agencies
-and freelancers who live on client leads.
+A lead pipeline for agencies and freelancers. It shows where each client stands, who needs a call today and how much the pipeline is worth.
 
-## Run it
+## Features
+
+- Kanban board with five stages: new, contacted, quoted, won and lost
+- Follow-up dates with a list of leads that are due
+- Notes on every lead
+- Pipeline value in ৳
+
+## Getting started
+
+You need Node.js 20.9 or newer.
 
 ```bash
+git clone https://github.com/0xzahed/leadghar.git
+cd leadghar
 npm install
-cp .env.example .env   # optional — MongoDB persistence
-npm run dev            # http://localhost:3000
+npm run dev
 ```
 
-Without `MONGODB_URI` data lives in `.data/` (gitignored file store).
+Open http://localhost:3000 and use the demo data button to fill the dashboard.
 
-## Features (built feature-by-feature)
+## Configuration
 
-- **F1** — leads pipeline model (stages, notes, follow-ups) + CRUD/move APIs
-- **F2** — due follow-ups engine + pipeline value + demo seed
-- **F3** — kanban dashboard UI (notes, stage moves, follow-up dates)
-- **F4** — verified build + live tests (due list, won move revalues pipeline)
+Everything is optional. To change a setting, create a `.env.local` file in the project root:
 
-## Notes
+```bash
+MONGODB_URI=mongodb://localhost:27017/leadghar
+```
 
-- `cacheComponents: false` + `dynamic = "force-dynamic"` so every number is live.
+Without `MONGODB_URI` the app saves to a local file in `.data/`, which is git-ignored.
 
-## Stack
+## API
 
-Next.js 16 · React 19 · TypeScript · Tailwind v4 · Mongoose (optional)
+| Route | Methods | Purpose |
+|---|---|---|
+| `/api/leads` | GET, POST, PATCH, DELETE | Manage leads and move them between stages |
+| `/api/leads/touch` | POST, PATCH | Add a note, or set a follow-up date |
+| `/api/followups` | GET | Due follow-ups and pipeline value |
+| `/api/seed` | POST | Add demo data |
+
+## Project structure
+
+```text
+app/       dashboard page and API routes
+lib/       business rules, storage and database connection
+models/    Mongoose schemas
+```
+
+## Good to know
+
+- There is no login yet. Add authentication before putting real customer data in it or hosting it publicly.
+
+## Built with
+
+Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Mongoose.
